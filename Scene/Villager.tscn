@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://gw4hmv41kpm6" path="res://Scene/villager.gd" id="1_1fugk"]
 [ext_resource type="Texture2D" uid="uid://ba5qgcjlshtot" path="res://Assets/Villager_idle-Sheet.png" id="1_06xtj"]
+[ext_resource type="Texture2D" uid="uid://d3oc1e81b48ks" path="res://Assets/Villager_walk-Sheet.png" id="3_s34b0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lr84n"]
 atlas = ExtResource("1_06xtj")
@@ -27,6 +28,38 @@ region = Rect2(512, 0, 128, 128)
 atlas = ExtResource("1_06xtj")
 region = Rect2(640, 0, 128, 128)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_ojsot"]
+atlas = ExtResource("3_s34b0")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_do7mf"]
+atlas = ExtResource("3_s34b0")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_noxb8"]
+atlas = ExtResource("3_s34b0")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uayym"]
+atlas = ExtResource("3_s34b0")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f0s5s"]
+atlas = ExtResource("3_s34b0")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3rxcx"]
+atlas = ExtResource("3_s34b0")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7bv8i"]
+atlas = ExtResource("3_s34b0")
+region = Rect2(768, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1t340"]
+atlas = ExtResource("3_s34b0")
+region = Rect2(896, 0, 128, 128)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_dsyr7"]
 animations = [{
 "frames": [{
@@ -51,20 +84,55 @@ animations = [{
 "loop": 1,
 "name": &"idle",
 "speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ojsot")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_do7mf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_noxb8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uayym")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f0s5s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3rxcx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7bv8i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1t340")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 7.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tj3jp"]
-radius = 27.0
-height = 58.0
+radius = 20.0
+height = 42.0
 
 [node name="Villager" type="CharacterBody2D" unique_id=845430500]
 script = ExtResource("1_1fugk")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=915449461]
 unique_name_in_owner = true
+position = Vector2(1, -27)
 sprite_frames = SubResource("SpriteFrames_dsyr7")
-animation = &"idle"
+animation = &"walk"
+frame = 1
+frame_progress = 0.7626738
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=811776513]
-position = Vector2(0, 24)
 shape = SubResource("CapsuleShape2D_tj3jp")
+
+[node name="MovementTimer" type="Timer" parent="." unique_id=1234597058]
+unique_name_in_owner = true
+wait_time = 2.0

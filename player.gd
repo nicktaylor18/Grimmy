@@ -1,3 +1,4 @@
+class_name Terry
 extends CharacterBody2D
 
 @export var walk_speed: int = 130
@@ -5,10 +6,15 @@ extends CharacterBody2D
 @export var acceleration: float = 800.0
 @export var deceleration: float = 1200.0
 var current_speed: int
+var controllable: bool = true
 
 @onready var anim: AnimatedSprite2D = %AnimatedSprite2D
 	
 func _physics_process(delta: float) -> void:
+	if not controllable:
+		velocity = Vector2.ZERO
+		return
+		
 	var direction: Vector2 = Input.get_vector("Left","Right","Up","Down")
 	var is_running: bool = Input.is_action_pressed("Run")
 	current_speed = run_speed if is_running else walk_speed
@@ -35,3 +41,8 @@ func update_animation():
 			anim.play("run_right")
 		else:
 			anim.play("walk_right")
+
+func disable_control() -> void:
+	controllable = false
+	velocity = Vector2.ZERO
+	update_animation()

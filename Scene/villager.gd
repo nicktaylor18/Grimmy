@@ -2,13 +2,19 @@ extends CharacterBody2D
 
 @onready var anim : AnimatedSprite2D = %AnimatedSprite2D
 @onready var movement_timer : Timer = %MovementTimer
+@export var wait_time: float = 1.0
 @export var walk_speed : int = 120
 @export var run_speed : int = 230
 @export var acceleration: float = 800.0
 @export var deceleration: float = 1200.0
 @export var patrol_route : Array[Marker2D]
 @export var arrival_dist : float = 10.0
-var arrived : bool
+enum CurrentState {PATROLLING,WAITING}
+var current_state : CurrentState = CurrentState.WAITING
+enum PossessionState {UNPOSSESSED,POSSESSED}
+var possession_state : PossessionState = PossessionState.UNPOSSESSED
+var in_possession_range : bool = false
+signal possessable
 
 var has_waypoints: bool
 var current_waypoint : Marker2D
@@ -16,12 +22,12 @@ var current_waypoint_index : int = 0
 var current_speed : int
 
 func _ready() -> void:
+	movement_timer.wait_time = wait_time
 	if patrol_route.is_empty():
-		has_waypoints = false
 		print("No Patrol Route Found")
 		return
 	
-	has_waypoints = true
+	current_state = CurrentState.PATROLLING
 	current_waypoint = patrol_route.get(current_waypoint_index)
 	print(current_waypoint_index)
 	
@@ -31,17 +37,15 @@ func _physics_process(delta: float) -> void:
 	var direction : Vector2
 	current_speed = run_speed if is_running else walk_speed
 	
-	if has_waypoints and arrived != true:
+	if current_state == CurrentState.PATROLLING:
 		destination = current_waypoint.global_position
 		direction =  (destination - global_position).normalized()
 		var dist_to_destination : Vector2 = (destination - global_position)
+		
 		if abs(dist_to_destination.x) <= arrival_dist and abs(dist_to_destination.y) <=arrival_dist:
 			direction = Vector2(0,0)
-			arrived = true
+			current_state = CurrentState.WAITING
 			movement_timer.start()
-			await movement_timer.timeout
-			update_current_waypoint()
-			arrived = false
 		
 	var target_velocity: Vector2 = direction * current_speed
 	
@@ -66,7 +70,22 @@ func update_animation():
 func update_current_waypoint() -> void:
 	var next_waypoint_index: int = (current_waypoint_index + 1)%patrol_route.size()
 	current_waypoint_index = next_waypoint_index
-	print(current_waypoint_index)
 	current_waypoint = patrol_route.get(current_waypoint_index)
-	print(current_waypoint)
+	current_state = CurrentState.PATROLLING
 	
+
+func _on_movement_timer_timeout() -> void:
+	if current_state == CurrentState.WAITING:
+		update_current_waypoint()
+
+
+func _on_possession_area_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		in_possession_range = true
+		emit_signal("possessable")
+		print(in_possession_range)
+		
+func _on_possession_area_body_exited(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		in_possession_range = false
+		print(in_possession_range)

@@ -896,3 +896,6 @@ position = Vector2(591, 575)
 
 [node name="WP2" type="Marker2D" parent="PatrolRoute" unique_id=2077825959]
 position = Vector2(1067, 581)
+
+[connection signal="possessable" from="World/Characters/Villager" to="PlayerController" method="_on_villager_possessable"]
+[connection signal="unpossessable" from="World/Characters/Villager" to="PlayerController" method="_on_villager_unpossessable"]

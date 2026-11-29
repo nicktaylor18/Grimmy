@@ -46,3 +46,6 @@ func disable_control() -> void:
 	controllable = false
 	velocity = Vector2.ZERO
 	update_animation()
+
+func enable_control() -> void:
+	controllable = true

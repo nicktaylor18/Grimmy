@@ -3,8 +3,10 @@ extends CharacterBody2D
 
 @onready var anim : AnimatedSprite2D = %AnimatedSprite2D
 @onready var movement_timer : Timer = %MovementTimer
+@onready var stun_timer : Timer = %StunTimer
 
 @export var wait_time: float = 1.0
+@export var stun_time: float = 1.0
 @export var walk_speed : int = 120
 @export var run_speed : int = 230
 @export var acceleration: float = 800.0
@@ -12,7 +14,7 @@ extends CharacterBody2D
 @export var patrol_route : Array[Marker2D]
 @export var arrival_dist : float = 10.0
 
-enum CurrentState {PATROLLING,WAITING}
+enum CurrentState {PATROLLING,WAITING,STUNNED}
 var current_state : CurrentState = CurrentState.WAITING
 
 enum PossessionState {UNPOSSESSED,POSSESSING,POSSESSED}
@@ -23,13 +25,13 @@ var in_possession_range : bool = false
 signal possessable(villager: Villager)
 signal unpossessable(villager: Villager)
 
-var has_waypoints: bool
 var current_waypoint : Marker2D
 var current_waypoint_index : int = 0
 var current_speed : int
 
 func _ready() -> void:
 	movement_timer.wait_time = wait_time
+	stun_timer.wait_time = stun_time
 	if patrol_route.is_empty():
 		print("No Patrol Route Found")
 		return
@@ -110,3 +112,21 @@ func become_possessed() -> void:
 func stop_possessing() -> void:
 	possession_state = PossessionState.UNPOSSESSED
 	movement_timer.paused = false
+
+func end_possession() -> void:
+	possession_state = PossessionState.UNPOSSESSED
+	current_state = CurrentState.STUNNED
+	velocity = Vector2.ZERO
+	stun_timer.start()
+	movement_timer.paused = false
+
+func end_stun() -> void:
+	if patrol_route.is_empty():
+		current_state = CurrentState.WAITING
+	else:
+		current_state = CurrentState.PATROLLING
+		current_waypoint = patrol_route.get(current_waypoint_index)
+	print("current state: " + str(current_state))
+
+func _on_stun_timer_timeout() -> void:
+	end_stun()

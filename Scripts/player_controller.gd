@@ -14,12 +14,18 @@ func _process(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("Possess"):
 		if active_possession_target == null and possession_target != null:
-			if possession_target.possession_state == Villager.PossessionState.UNPOSSESSED:
+			if possession_target.possession_state == Villager.PossessionState.UNPOSSESSED and possession_target.current_state != Villager.CurrentState.STUNNED:
 				active_possession_target = possession_target
 				possession_elapsed = 0.0
 				active_possession_target.possessing()
 				terry.disable_control()
-
+		
+		if active_possession_target != null and active_possession_target.possession_state == Villager.PossessionState.POSSESSED:
+			active_possession_target.end_possession()
+			terry.enable_control()
+			current_character = terry
+			active_possession_target = null
+		
 	if active_possession_target == null:
 		return
 
@@ -39,6 +45,7 @@ func _process(delta: float) -> void:
 
 		if possession_elapsed >= possession_duration:
 			active_possession_target.become_possessed()
+			current_character = active_possession_target
 			print("Possessed")
 
 func _on_villager_possessable(villager: Villager) -> void:

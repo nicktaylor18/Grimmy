@@ -833,6 +833,7 @@ position = Vector2(573, 460)
 [node name="Villager" parent="World/Characters" unique_id=845430500 node_paths=PackedStringArray("patrol_route") instance=ExtResource("7_ow1sv")]
 position = Vector2(885, 578)
 wait_time = 3.0
+stun_time = 5.0
 patrol_route = [NodePath("../../../PatrolRoute/WP1"), NodePath("../../../PatrolRoute/WP2")]
 
 [node name="Props" type="Node2D" parent="World" unique_id=1183166161]

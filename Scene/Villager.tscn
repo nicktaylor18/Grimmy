@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dqpfjtbfq0w0j"]
 
-[ext_resource type="Script" uid="uid://gw4hmv41kpm6" path="res://Scene/villager.gd" id="1_1fugk"]
+[ext_resource type="Script" uid="uid://gw4hmv41kpm6" path="res://Scripts/villager.gd" id="1_1fugk"]
 [ext_resource type="Texture2D" uid="uid://ba5qgcjlshtot" path="res://Assets/Villager_idle-Sheet.png" id="1_06xtj"]
 [ext_resource type="Texture2D" uid="uid://d3oc1e81b48ks" path="res://Assets/Villager_walk-Sheet.png" id="3_s34b0"]
 

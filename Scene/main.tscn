@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://cl70jwvfu156"]
 
-[ext_resource type="Script" uid="uid://cn030in7oikfk" path="res://Scene/player_controller.gd" id="1_3pt4j"]
+[ext_resource type="Script" uid="uid://cn030in7oikfk" path="res://Scripts/player_controller.gd" id="1_3pt4j"]
 [ext_resource type="Texture2D" uid="uid://wy60an823iii" path="res://Assets/Grass n Dirt Tileset.png" id="1_f6udf"]
 [ext_resource type="Texture2D" uid="uid://b7p42h4psag4p" path="res://Assets/Fencing.png" id="2_2wwxx"]
 [ext_resource type="Texture2D" uid="uid://dct2vjuxyqr0c" path="res://Assets/Grass n Dirt 32x32.png" id="2_3amdw"]

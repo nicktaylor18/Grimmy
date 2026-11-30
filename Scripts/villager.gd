@@ -27,7 +27,6 @@ var has_waypoints: bool
 var current_waypoint : Marker2D
 var current_waypoint_index : int = 0
 var current_speed : int
-var movement_enabled : bool = true
 
 func _ready() -> void:
 	movement_timer.wait_time = wait_time
@@ -40,12 +39,11 @@ func _ready() -> void:
 	print(current_waypoint_index)
 	
 func _physics_process(delta: float) -> void:
-	var is_running: bool = false
 	var destination : Vector2
 	var direction : Vector2
-	current_speed = run_speed if is_running else walk_speed
+	current_speed = walk_speed
 	
-	if movement_enabled == true and possession_state == PossessionState.UNPOSSESSED:
+	if possession_state == PossessionState.UNPOSSESSED:
 		if current_state == CurrentState.PATROLLING:
 			destination = current_waypoint.global_position
 			direction =  (destination - global_position).normalized()
@@ -55,19 +53,24 @@ func _physics_process(delta: float) -> void:
 				direction = Vector2(0,0)
 				current_state = CurrentState.WAITING
 				movement_timer.start()
-			
-		var target_velocity: Vector2 = direction * current_speed
+	
+	if possession_state == PossessionState.POSSESSED:
+		var is_running: bool = Input.is_action_pressed("Run")
+		current_speed = run_speed if is_running else walk_speed
+		direction = Input.get_vector("Left","Right","Up","Down")
+	
+	var target_velocity: Vector2 = direction * current_speed
 		
-		if direction != Vector2.ZERO:
-			velocity = velocity.move_toward(target_velocity, acceleration * delta)
-		else:
-			velocity = velocity.move_toward(Vector2.ZERO, deceleration * delta)
+	if direction != Vector2.ZERO:
+		velocity = velocity.move_toward(target_velocity, acceleration * delta)
+	else:
+		velocity = velocity.move_toward(Vector2.ZERO, deceleration * delta)
 		
-		if not is_zero_approx(velocity.x):
-			anim.flip_h = (velocity.x > 0)
+	if not is_zero_approx(velocity.x):
+		anim.flip_h = (velocity.x > 0)
 			
-		update_animation()
-		move_and_slide()
+	update_animation()
+	move_and_slide()
 	
 func update_animation():
 	if velocity == Vector2(0,0):
@@ -89,10 +92,21 @@ func _on_possession_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		in_possession_range = true
 		emit_signal("possessable", self)
-		print(in_possession_range)
 		
 func _on_possession_area_body_exited(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		in_possession_range = false
 		emit_signal("unpossessable", self)
-		print(in_possession_range)
+
+func possessing() -> void:
+	possession_state = PossessionState.POSSESSING
+	velocity = Vector2.ZERO
+	movement_timer.paused = true
+	update_animation()
+
+func become_possessed() -> void:
+	possession_state = PossessionState.POSSESSED
+
+func stop_possessing() -> void:
+	possession_state = PossessionState.UNPOSSESSED
+	movement_timer.paused = false

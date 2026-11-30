@@ -4,6 +4,7 @@ extends CharacterBody2D
 @onready var anim : AnimatedSprite2D = %AnimatedSprite2D
 @onready var movement_timer : Timer = %MovementTimer
 @onready var stun_timer : Timer = %StunTimer
+@onready var possession_progress : ProgressBar = %PossessionProgress
 
 @export var wait_time: float = 1.0
 @export var stun_time: float = 1.0
@@ -24,6 +25,8 @@ var in_possession_range : bool = false
 
 signal possessable(villager: Villager)
 signal unpossessable(villager: Villager)
+
+var current_possession_progress : float
 
 var current_waypoint : Marker2D
 var current_waypoint_index : int = 0
@@ -102,15 +105,20 @@ func _on_possession_area_body_exited(body: Node2D) -> void:
 
 func possessing() -> void:
 	possession_state = PossessionState.POSSESSING
+	possession_progress.value = 0
+	possession_progress.visible = true
 	velocity = Vector2.ZERO
 	movement_timer.paused = true
 	update_animation()
 
 func become_possessed() -> void:
 	possession_state = PossessionState.POSSESSED
+	possession_progress.visible = false
 
 func stop_possessing() -> void:
 	possession_state = PossessionState.UNPOSSESSED
+	possession_progress.visible = false
+	possession_progress.value = 0
 	movement_timer.paused = false
 
 func end_possession() -> void:
@@ -130,3 +138,6 @@ func end_stun() -> void:
 
 func _on_stun_timer_timeout() -> void:
 	end_stun()
+
+func update_possession_progress() -> void:
+	possession_progress.value = current_possession_progress

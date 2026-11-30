@@ -42,6 +42,8 @@ func _process(delta: float) -> void:
 
 	if Input.is_action_pressed("Possess"):
 		possession_elapsed += delta
+		active_possession_target.current_possession_progress = clampf((possession_elapsed / possession_duration) * 100,0,100)
+		active_possession_target.update_possession_progress()
 
 		if possession_elapsed >= possession_duration:
 			active_possession_target.become_possessed()

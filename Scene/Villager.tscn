@@ -150,6 +150,24 @@ shape = SubResource("CircleShape2D_dsyr7")
 unique_name_in_owner = true
 one_shot = true
 
+[node name="PossessionProgress" type="ProgressBar" parent="." unique_id=336371259]
+unique_name_in_owner = true
+visible = false
+self_modulate = Color(0.6627451, 0.40392157, 1, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -35.0
+offset_top = -95.0
+offset_right = 35.0
+offset_bottom = -85.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+show_percentage = false
+
 [connection signal="timeout" from="MovementTimer" to="." method="_on_movement_timer_timeout"]
 [connection signal="body_entered" from="PossessionArea" to="." method="_on_possession_area_body_entered"]
 [connection signal="body_exited" from="PossessionArea" to="." method="_on_possession_area_body_exited"]

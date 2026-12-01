@@ -78,10 +78,17 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 func update_animation():
-	if velocity == Vector2(0,0):
-		anim.play("idle")
-	else:
-		anim.play("walk")
+	if possession_state == PossessionState.POSSESSED:
+			if velocity == Vector2(0,0):
+				anim.play("possessed_idle")
+			else:
+				anim.play("possessed_walk")
+	
+	if possession_state != PossessionState.POSSESSED:
+		if velocity == Vector2(0,0):
+			anim.play("idle")
+		else:
+			anim.play("walk")
 
 func update_current_waypoint() -> void:
 	var next_waypoint_index: int = (current_waypoint_index + 1)%patrol_route.size()
@@ -105,6 +112,7 @@ func _on_possession_area_body_exited(body: Node2D) -> void:
 
 func possessing() -> void:
 	possession_state = PossessionState.POSSESSING
+	anim.modulate = Color(1.0, 0.531, 0.986, 1.0)
 	possession_progress.value = 0
 	possession_progress.visible = true
 	velocity = Vector2.ZERO
@@ -113,16 +121,19 @@ func possessing() -> void:
 
 func become_possessed() -> void:
 	possession_state = PossessionState.POSSESSED
+	anim.modulate = Color(0.923, 0.699, 0.909, 1.0)
 	possession_progress.visible = false
 
 func stop_possessing() -> void:
 	possession_state = PossessionState.UNPOSSESSED
+	anim.modulate = Color(1.0, 1.0, 1.0, 1.0)
 	possession_progress.visible = false
 	possession_progress.value = 0
 	movement_timer.paused = false
 
 func end_possession() -> void:
 	possession_state = PossessionState.UNPOSSESSED
+	anim.modulate = Color(1.0, 1.0, 1.0, 1.0)
 	current_state = CurrentState.STUNNED
 	velocity = Vector2.ZERO
 	stun_timer.start()

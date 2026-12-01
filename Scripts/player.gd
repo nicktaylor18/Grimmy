@@ -7,6 +7,7 @@ extends CharacterBody2D
 @export var deceleration: float = 1200.0
 var current_speed: int
 var controllable: bool = true
+var is_vacant: bool = false
 
 @onready var anim: AnimatedSprite2D = %AnimatedSprite2D
 	
@@ -33,19 +34,26 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func update_animation():
-	if velocity == Vector2(0,0):
-		anim.play("idle")
+	if is_vacant:
+		anim.play("vacant")
 	
-	else:
-		if current_speed == run_speed:
-			anim.play("run_right")
+	if not is_vacant:
+		if velocity == Vector2(0,0):
+			anim.play("idle")
+		
 		else:
-			anim.play("walk_right")
+			if current_speed == run_speed:
+				anim.play("run_right")
+			else:
+				anim.play("walk_right")
 
 func disable_control() -> void:
+	is_vacant = true
 	controllable = false
 	velocity = Vector2.ZERO
 	update_animation()
 
 func enable_control() -> void:
+	is_vacant = false
+	anim.play("idle")
 	controllable = true

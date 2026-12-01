@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dedyioso1ln8d" path="res://Assets/Grimmy-Idle.png" id="2_wwj2w"]
 [ext_resource type="Texture2D" uid="uid://cyhl3cb8okbqr" path="res://Assets/Grimmy_run-Sheet.png" id="3_oskkk"]
 [ext_resource type="Texture2D" uid="uid://mbl26qds3sc8" path="res://Assets/Grimmy_walk-Sheet.png" id="3_tti54"]
+[ext_resource type="Texture2D" uid="uid://dg0x54j8h5mcv" path="res://Assets/Grimmy_vacant.png" id="4_tx5o6"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tti54"]
 atlas = ExtResource("2_wwj2w")
@@ -177,6 +178,14 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("4_tx5o6")
+}],
+"loop": 1,
+"name": &"vacant",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_5fioi")
 }, {
 "duration": 1.0,
@@ -218,8 +227,8 @@ run_speed = 300
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1918820436]
 unique_name_in_owner = true
 sprite_frames = SubResource("SpriteFrames_dsyr7")
-animation = &"idle"
-frame_progress = 0.7826606
+animation = &"vacant"
+frame_progress = 0.08285985
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=544244351]
 position = Vector2(-1, 20)

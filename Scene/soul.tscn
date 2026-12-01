@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://b3tcle7sar3ao"]
+
+[ext_resource type="Script" uid="uid://cuhe382uxvpbs" path="res://Scene/soul.gd" id="1_558ob"]
+[ext_resource type="Texture2D" uid="uid://dbm7abk5fo86g" path="res://Assets/Soul.png" id="1_ynk43"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tj3jp"]
+radius = 19.026299
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dsyr7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ynk43")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="Soul" type="Area2D" unique_id=1544859928]
+collision_layer = 4
+script = ExtResource("1_558ob")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=378779333]
+shape = SubResource("CircleShape2D_tj3jp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=792948198]
+sprite_frames = SubResource("SpriteFrames_dsyr7")
+animation = &"idle"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

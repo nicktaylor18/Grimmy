@@ -10,6 +10,9 @@
 [ext_resource type="PackedScene" uid="uid://dqpfjtbfq0w0j" path="res://Scene/villager.tscn" id="7_ow1sv"]
 [ext_resource type="PackedScene" uid="uid://bb53npnxyk42l" path="res://Scene/tree.tscn" id="8_c2iwn"]
 [ext_resource type="PackedScene" uid="uid://m7mspqq0ifjb" path="res://Scene/bush.tscn" id="9_3pt4j"]
+[ext_resource type="PackedScene" uid="uid://col1nm8vnoy22" path="res://Scene/gate.tscn" id="11_7y4ci"]
+[ext_resource type="PackedScene" uid="uid://batgguswiw0ir" path="res://Scene/lever.tscn" id="12_mxd2g"]
+[ext_resource type="PackedScene" uid="uid://b3tcle7sar3ao" path="res://Scene/soul.tscn" id="13_0sxm5"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sblpm"]
 texture = ExtResource("1_f6udf")
@@ -806,6 +809,7 @@ terrain_set_0/terrain_0/color = Color(0.6584022, 0.016703391, 0.5460958, 1)
 sources/1 = SubResource("TileSetAtlasSource_3amdw")
 
 [node name="Main" type="Node2D" unique_id=1756327230]
+y_sort_enabled = true
 
 [node name="PlayerController" type="Node" parent="." unique_id=1045958786 node_paths=PackedStringArray("current_character", "terry")]
 script = ExtResource("1_3pt4j")
@@ -841,9 +845,6 @@ y_sort_enabled = true
 
 [node name="House" parent="World/Props" unique_id=2053915725 instance=ExtResource("3_r34rm")]
 position = Vector2(808, 451)
-
-[node name="Barrel" parent="World/Props" unique_id=498621996 instance=ExtResource("6_1xcnr")]
-position = Vector2(355, 480)
 
 [node name="Barrel2" parent="World/Props" unique_id=918877944 instance=ExtResource("6_1xcnr")]
 position = Vector2(1008, 463)
@@ -898,5 +899,19 @@ position = Vector2(591, 575)
 [node name="WP2" type="Marker2D" parent="PatrolRoute" unique_id=2077825959]
 position = Vector2(1067, 581)
 
+[node name="Interactables" type="Node2D" parent="." unique_id=1526480926]
+y_sort_enabled = true
+
+[node name="Gate" parent="Interactables" unique_id=900859219 instance=ExtResource("11_7y4ci")]
+position = Vector2(355, 481)
+
+[node name="Lever" parent="Interactables" unique_id=1952682890 instance=ExtResource("12_mxd2g")]
+position = Vector2(426, 576)
+
+[node name="Soul" parent="Interactables" unique_id=1544859928 instance=ExtResource("13_0sxm5")]
+position = Vector2(192, 544)
+
+[connection signal="try_interaction" from="PlayerController" to="Interactables/Lever" method="_on_player_controller_try_interaction"]
 [connection signal="possessable" from="World/Characters/Villager" to="PlayerController" method="_on_villager_possessable"]
 [connection signal="unpossessable" from="World/Characters/Villager" to="PlayerController" method="_on_villager_unpossessable"]
+[connection signal="activated" from="Interactables/Lever" to="Interactables/Gate" method="_on_lever_activated"]

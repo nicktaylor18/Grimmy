@@ -7,10 +7,16 @@ var active_possession_target: Villager
 var possession_duration: float = 2.0
 var possession_elapsed: float
 
+signal try_interaction
+
 func _ready() -> void:
 	pass
 
 func _process(delta: float) -> void:
+	
+	if Input.is_action_just_pressed("Interact"):
+		if current_character == active_possession_target:
+			emit_signal("try_interaction")
 	
 	if Input.is_action_just_pressed("Possess"):
 		if active_possession_target == null and possession_target != null:

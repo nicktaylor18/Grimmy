@@ -5,6 +5,7 @@ extends CharacterBody2D
 @onready var movement_timer : Timer = %MovementTimer
 @onready var stun_timer : Timer = %StunTimer
 @onready var possession_progress : ProgressBar = %PossessionProgress
+@onready var vision: VisionComponent = $VisionComponent
 
 @export var wait_time: float = 1.0
 @export var stun_time: float = 1.0
@@ -33,6 +34,7 @@ var current_waypoint_index : int = 0
 var current_speed : int
 
 func _ready() -> void:
+	
 	movement_timer.wait_time = wait_time
 	stun_timer.wait_time = stun_time
 	if patrol_route.is_empty():
@@ -73,7 +75,8 @@ func _physics_process(delta: float) -> void:
 		
 	if not is_zero_approx(velocity.x):
 		anim.flip_h = (velocity.x > 0)
-			
+	
+	update_vision()
 	update_animation()
 	move_and_slide()
 	
@@ -152,3 +155,21 @@ func _on_stun_timer_timeout() -> void:
 
 func update_possession_progress() -> void:
 	possession_progress.value = current_possession_progress
+
+func update_vision() -> void:
+
+	vision.rotation = 0.0 if anim.flip_h else PI
+
+	vision.suppressed = (
+		possession_state != PossessionState.UNPOSSESSED
+		or current_state == CurrentState.STUNNED
+	)
+
+func _on_target_spotted(target: PhysicsBody2D) -> void:
+
+	print(name, " spotted ", target.name)
+
+
+func _on_target_lost(target: PhysicsBody2D) -> void:
+
+	print(name, " lost sight of ", target.name)

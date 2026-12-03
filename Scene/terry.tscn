@@ -227,13 +227,14 @@ run_speed = 300
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1918820436]
 unique_name_in_owner = true
+position = Vector2(1, -20)
 sprite_frames = SubResource("SpriteFrames_dsyr7")
 animation = &"vacant"
 frame_progress = 0.08285985
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=544244351]
-position = Vector2(-1, 20)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_1xcnr")
 
 [node name="InteractionDetector" parent="." unique_id=1611500353 instance=ExtResource("6_bx4se")]
+position = Vector2(1, -9)

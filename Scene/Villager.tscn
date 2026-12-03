@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://d3oc1e81b48ks" path="res://Assets/Villager_walk-Sheet.png" id="3_s34b0"]
 [ext_resource type="Texture2D" uid="uid://dl47xqdlrko2k" path="res://Assets/Villager_possessed_walk-Sheet.png" id="4_noxb8"]
 [ext_resource type="PackedScene" uid="uid://bgwom0cx0fr8x" path="res://Scene/interaction_detector.tscn" id="6_noxb8"]
+[ext_resource type="PackedScene" uid="uid://c22fr5vg2t2ic" path="res://Scene/vision_component.tscn" id="7_uayym"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lr84n"]
 atlas = ExtResource("1_06xtj")
@@ -280,7 +281,11 @@ show_percentage = false
 
 [node name="InteractionDetector" parent="." unique_id=1611500353 instance=ExtResource("6_noxb8")]
 
+[node name="VisionComponent" parent="." unique_id=1854687011 instance=ExtResource("7_uayym")]
+
 [connection signal="timeout" from="MovementTimer" to="." method="_on_movement_timer_timeout"]
 [connection signal="body_entered" from="PossessionArea" to="." method="_on_possession_area_body_entered"]
 [connection signal="body_exited" from="PossessionArea" to="." method="_on_possession_area_body_exited"]
 [connection signal="timeout" from="StunTimer" to="." method="_on_stun_timer_timeout"]
+[connection signal="target_lost" from="VisionComponent" to="." method="_on_target_lost"]
+[connection signal="target_spotted" from="VisionComponent" to="." method="_on_target_spotted"]

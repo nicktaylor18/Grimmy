@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://514wa7xhum8m" path="res://lever.gd" id="1_v3eyd"]
 [ext_resource type="Texture2D" uid="uid://dym4dx81kbkjy" path="res://Assets/Lever off.png" id="2_pa8sh"]
 [ext_resource type="Texture2D" uid="uid://bm3n3ymjdb7ye" path="res://Assets/Lever on.png" id="3_spmvu"]
+[ext_resource type="PackedScene" uid="uid://c3ynpb8knkred" path="res://Scene/interaction_component.tscn" id="4_pa8sh"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_dsyr7"]
 animations = [{
@@ -23,11 +24,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_tj3jp"]
-radius = 52.153618
-
-[node name="Lever" type="Area2D" unique_id=1952682890]
-collision_layer = 4
+[node name="Lever" type="Node2D" unique_id=71745732]
 script = ExtResource("1_v3eyd")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2099721189]
@@ -36,6 +33,6 @@ position = Vector2(-1, 11)
 sprite_frames = SubResource("SpriteFrames_dsyr7")
 animation = &"off"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2143145269]
-position = Vector2(-1, 22)
-shape = SubResource("CircleShape2D_tj3jp")
+[node name="InteractionComponent" parent="." unique_id=1141739647 instance=ExtResource("4_pa8sh")]
+position = Vector2(-1, 26)
+eligible_actors = 2

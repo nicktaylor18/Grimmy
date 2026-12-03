@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://j0hsud6n0lxk" path="res://Assets/Villager_possessed_idle-Sheet.png" id="3_do7mf"]
 [ext_resource type="Texture2D" uid="uid://d3oc1e81b48ks" path="res://Assets/Villager_walk-Sheet.png" id="3_s34b0"]
 [ext_resource type="Texture2D" uid="uid://dl47xqdlrko2k" path="res://Assets/Villager_possessed_walk-Sheet.png" id="4_noxb8"]
+[ext_resource type="PackedScene" uid="uid://bgwom0cx0fr8x" path="res://Scene/interaction_detector.tscn" id="6_noxb8"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lr84n"]
 atlas = ExtResource("1_06xtj")
@@ -275,6 +276,8 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 show_percentage = false
+
+[node name="InteractionDetector" parent="." unique_id=1611500353 instance=ExtResource("6_noxb8")]
 
 [connection signal="timeout" from="MovementTimer" to="." method="_on_movement_timer_timeout"]
 [connection signal="body_entered" from="PossessionArea" to="." method="_on_possession_area_body_entered"]

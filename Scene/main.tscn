@@ -911,7 +911,13 @@ position = Vector2(426, 576)
 [node name="Soul" parent="Interactables" unique_id=1544859928 instance=ExtResource("13_0sxm5")]
 position = Vector2(192, 544)
 
-[connection signal="try_interaction" from="PlayerController" to="Interactables/Lever" method="_on_player_controller_try_interaction"]
+[node name="Lever2" parent="Interactables" unique_id=71745732 instance=ExtResource("12_mxd2g")]
+position = Vector2(543, 573)
+
+[node name="Gate2" parent="Interactables" unique_id=389989460 instance=ExtResource("11_7y4ci")]
+position = Vector2(351, 285)
+
 [connection signal="possessable" from="World/Characters/Villager" to="PlayerController" method="_on_villager_possessable"]
 [connection signal="unpossessable" from="World/Characters/Villager" to="PlayerController" method="_on_villager_unpossessable"]
 [connection signal="activated" from="Interactables/Lever" to="Interactables/Gate" method="_on_lever_activated"]
+[connection signal="activated" from="Interactables/Lever2" to="Interactables/Gate2" method="_on_lever_activated"]

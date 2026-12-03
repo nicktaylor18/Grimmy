@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cyhl3cb8okbqr" path="res://Assets/Grimmy_run-Sheet.png" id="3_oskkk"]
 [ext_resource type="Texture2D" uid="uid://mbl26qds3sc8" path="res://Assets/Grimmy_walk-Sheet.png" id="3_tti54"]
 [ext_resource type="Texture2D" uid="uid://dg0x54j8h5mcv" path="res://Assets/Grimmy_vacant.png" id="4_tx5o6"]
+[ext_resource type="PackedScene" uid="uid://bgwom0cx0fr8x" path="res://Scene/interaction_detector.tscn" id="6_bx4se"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tti54"]
 atlas = ExtResource("2_wwj2w")
@@ -234,3 +235,5 @@ frame_progress = 0.08285985
 position = Vector2(-1, 20)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_1xcnr")
+
+[node name="InteractionDetector" parent="." unique_id=1611500353 instance=ExtResource("6_bx4se")]

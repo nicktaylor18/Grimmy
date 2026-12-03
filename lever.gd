@@ -1,21 +1,29 @@
-extends Area2D
+extends Node2D
 
-@onready var sprite : AnimatedSprite2D = %AnimatedSprite2D
-var is_activated : bool = false
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var interaction_component: InteractionComponent = $InteractionComponent
+
+var is_activated: bool = false
+
 signal activated
 
+
 func _ready() -> void:
-	pass
+
+	interaction_component.eligibility_check = can_use_lever
+	interaction_component.interacted.connect(_on_interacted)
 
 
-func _process(delta: float) -> void:
-	pass
+func can_use_lever(_actor: CharacterBody2D) -> bool:
+	return not is_activated
 
 func activate_lever() -> void:
+
 	is_activated = true
 	sprite.play("on")
-	emit_signal("activated")
+	activated.emit()
 
 
-func _on_player_controller_try_interaction() -> void:
+func _on_interacted(_actor: CharacterBody2D) -> void:
+
 	activate_lever()

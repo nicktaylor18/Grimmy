@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://8c0ehlyw16tb" path="res://interaction_detector.gd" id="1_or26l"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dsyr7"]
-radius = 12.0
+radius = 45.0
 
 [node name="InteractionDetector" type="Area2D" unique_id=1611500353]
 collision_layer = 0
@@ -13,3 +13,4 @@ script = ExtResource("1_or26l")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=465254580]
 shape = SubResource("CircleShape2D_dsyr7")
+debug_color = Color(0.7831753, 0.43520984, 5.7756904e-07, 0.41960785)

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cn030in7oikfk" path="res://Scripts/player_controller.gd" id="1_3pt4j"]
 [ext_resource type="Texture2D" uid="uid://wy60an823iii" path="res://Assets/Grass n Dirt Tileset.png" id="1_f6udf"]
+[ext_resource type="PackedScene" uid="uid://br7nhpo6xub70" path="res://Scene/level_controller.tscn" id="1_hspdg"]
 [ext_resource type="Texture2D" uid="uid://b7p42h4psag4p" path="res://Assets/Fencing.png" id="2_2wwxx"]
 [ext_resource type="Texture2D" uid="uid://dct2vjuxyqr0c" path="res://Assets/Grass n Dirt 32x32.png" id="2_3amdw"]
 [ext_resource type="PackedScene" uid="uid://ujxn6e7u8u2m" path="res://Scene/terry.tscn" id="2_sblpm"]
@@ -811,6 +812,9 @@ sources/1 = SubResource("TileSetAtlasSource_3amdw")
 [node name="Main" type="Node2D" unique_id=1756327230]
 y_sort_enabled = true
 
+[node name="LevelController" parent="." unique_id=2081388991 instance=ExtResource("1_hspdg")]
+required_souls = 2
+
 [node name="PlayerController" type="Node" parent="." unique_id=1045958786 node_paths=PackedStringArray("current_character", "terry")]
 script = ExtResource("1_3pt4j")
 current_character = NodePath("../World/Characters/Terry")
@@ -916,6 +920,9 @@ position = Vector2(543, 573)
 
 [node name="Gate2" parent="Interactables" unique_id=389989460 instance=ExtResource("11_7y4ci")]
 position = Vector2(351, 285)
+
+[node name="Soul" parent="." unique_id=326895590 instance=ExtResource("13_0sxm5")]
+position = Vector2(99, 421)
 
 [connection signal="possessable" from="World/Characters/Villager" to="PlayerController" method="_on_villager_possessable"]
 [connection signal="unpossessable" from="World/Characters/Villager" to="PlayerController" method="_on_villager_unpossessable"]

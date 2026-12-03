@@ -13,3 +13,4 @@ script = ExtResource("1_dy3gq")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1028828566]
 shape = SubResource("CircleShape2D_dsyr7")
+debug_color = Color(0.73717993, 0.46654195, 0.12725529, 0.41960785)

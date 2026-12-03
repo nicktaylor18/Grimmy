@@ -231,7 +231,7 @@ radius = 20.0
 height = 42.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dsyr7"]
-radius = 79.22752
+radius = 50.0
 
 [node name="Villager" type="CharacterBody2D" unique_id=845430500]
 script = ExtResource("1_1fugk")
@@ -254,6 +254,7 @@ collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PossessionArea" unique_id=783858776]
 shape = SubResource("CircleShape2D_dsyr7")
+debug_color = Color(0.5803922, 0.4392157, 0.9254902, 0.41960785)
 
 [node name="StunTimer" type="Timer" parent="." unique_id=1322342330]
 unique_name_in_owner = true

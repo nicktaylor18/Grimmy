@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b3tcle7sar3ao"]
 
-[ext_resource type="Script" uid="uid://cuhe382uxvpbs" path="res://Scene/soul.gd" id="1_558ob"]
+[ext_resource type="Script" uid="uid://cuhe382uxvpbs" path="res://Scripts/soul.gd" id="1_558ob"]
 [ext_resource type="Texture2D" uid="uid://dbm7abk5fo86g" path="res://Assets/Soul.png" id="1_ynk43"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_tj3jp"]

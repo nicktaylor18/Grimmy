@@ -9,7 +9,8 @@
 [ext_resource type="PackedScene" uid="uid://c76b5tj6wxhw8" path="res://Scene/house.tscn" id="3_r34rm"]
 [ext_resource type="Texture2D" uid="uid://bv1qh44bgetw4" path="res://Assets/Cliffs 32x32.png" id="5_j63at"]
 [ext_resource type="PackedScene" uid="uid://bnlcicy6fp5bv" path="res://Scene/barrel.tscn" id="6_1xcnr"]
-[ext_resource type="PackedScene" uid="uid://dqpfjtbfq0w0j" path="res://Scene/Villager.tscn" id="7_ow1sv"]
+[ext_resource type="PackedScene" uid="uid://dqpfjtbfq0w0j" path="res://Scene/villager.tscn" id="7_ow1sv"]
+[ext_resource type="PackedScene" uid="uid://dyl8ktk0l3u3v" path="res://Scene/priest.tscn" id="8_0y2cb"]
 [ext_resource type="PackedScene" uid="uid://bb53npnxyk42l" path="res://Scene/tree.tscn" id="8_c2iwn"]
 [ext_resource type="PackedScene" uid="uid://m7mspqq0ifjb" path="res://Scene/bush.tscn" id="9_3pt4j"]
 [ext_resource type="PackedScene" uid="uid://col1nm8vnoy22" path="res://Scene/gate.tscn" id="11_7y4ci"]
@@ -1291,6 +1292,21 @@ position = Vector2(863, 861)
 [node name="WP4" type="Marker2D" parent="World/Characters/Villager2/PatrolRoute" unique_id=1009228340]
 position = Vector2(1408, 868)
 
+[node name="Priest" parent="World/Characters" unique_id=728305991 node_paths=PackedStringArray("patrol_route") instance=ExtResource("8_0y2cb")]
+position = Vector2(370, -297)
+patrol_route = [NodePath("PatrolRoute/WP1"), NodePath("PatrolRoute/WP2")]
+
+[node name="PatrolRoute" type="Node2D" parent="World/Characters/Priest" unique_id=263408948]
+top_level = true
+y_sort_enabled = true
+position = Vector2(-885, -578)
+
+[node name="WP1" type="Marker2D" parent="World/Characters/Priest/PatrolRoute" unique_id=128021616]
+position = Vector2(769, 280)
+
+[node name="WP2" type="Marker2D" parent="World/Characters/Priest/PatrolRoute" unique_id=1814870999]
+position = Vector2(1254, 280)
+
 [node name="Props" type="Node2D" parent="World" unique_id=1183166161]
 y_sort_enabled = true
 
@@ -1470,15 +1486,16 @@ position = Vector2(192, 544)
 [node name="RefugePoints" type="Node2D" parent="." unique_id=1933822043]
 
 [node name="RefugePoint1" type="Marker2D" parent="RefugePoints" unique_id=1561741234]
-position = Vector2(1101, 209)
+position = Vector2(-152, -139)
 
 [node name="RefugePoint2" type="Marker2D" parent="RefugePoints" unique_id=1848697309]
-position = Vector2(994, 208)
+position = Vector2(122, -104)
 
 [node name="Soul" parent="." unique_id=326895590 instance=ExtResource("13_0sxm5")]
 position = Vector2(99, 421)
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1971647614]
+visible = false
 navigation_polygon = SubResource("NavigationPolygon_dsyr7")
 
 [node name="PlayerCamera" parent="." unique_id=1090028002 node_paths=PackedStringArray("player_controller") instance=ExtResource("16_6njx3")]
@@ -1491,6 +1508,9 @@ drag_vertical_enabled = true
 player_controller = NodePath("../PlayerController")
 
 [connection signal="health_changed" from="World/Characters/Terry" to="LevelController" method="_on_terry_health_changed"]
+[connection signal="health_depleted" from="World/Characters/Terry" to="LevelController" method="_on_terry_health_depleted"]
 [connection signal="possessable" from="World/Characters/Villager" to="PlayerController" method="_on_villager_possessable"]
+[connection signal="terry_reported" from="World/Characters/Villager" to="World/Characters/Priest" method="receive_report"]
 [connection signal="unpossessable" from="World/Characters/Villager" to="PlayerController" method="_on_villager_unpossessable"]
+[connection signal="terry_reported" from="World/Characters/Villager2" to="World/Characters/Priest" method="receive_report"]
 [connection signal="activated" from="World/Interactables/Lever" to="World/Interactables/Gate" method="_on_lever_activated"]

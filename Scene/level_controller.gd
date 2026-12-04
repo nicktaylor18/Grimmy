@@ -2,11 +2,13 @@ class_name LevelController
 extends Node
 
 signal level_completed
+signal level_failed
 signal soul_count_changed(collected: int, required: int)
 
 enum LevelState {
 	PLAYING,
-	COMPLETED
+	COMPLETED,
+	FAILED
 }
 
 @export_category("Level Objectives")
@@ -17,6 +19,7 @@ enum LevelState {
 @onready var soul_count_label: Label = %SoulCountLabel
 @onready var result_label: Label = %ResultLabel
 @onready var restart_button: Button = %RestartButton
+@onready var health_label: Label = %HealthLabel
 
 var collected_souls: int = 0
 var current_state: LevelState = LevelState.PLAYING
@@ -95,6 +98,20 @@ func complete_level() -> void:
 	get_tree().set_deferred("paused", true)
 
 
+func fail_level() -> void:
+	if current_state != LevelState.PLAYING:
+		return
+
+	current_state = LevelState.FAILED
+
+	result_label.text = "Level failed!"
+	result_label.show()
+	restart_button.show()
+
+	level_failed.emit()
+
+	get_tree().set_deferred("paused", true)
+
 func restart_level() -> void:
 
 	get_tree().paused = false
@@ -108,5 +125,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		restart_level()
 
 
-func _on_terry_health_changed() -> void:
-	pass # Replace with function body.
+func _on_terry_health_changed(current_health,max_health) -> void:
+	health_label.text = "Health: %d/%d" % [current_health,max_health]
+
+
+func _on_terry_health_depleted() -> void:
+	fail_level()

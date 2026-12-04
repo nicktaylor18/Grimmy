@@ -47,6 +47,11 @@ var in_possession_range : bool = false
 
 signal possessable(villager: Villager)
 signal unpossessable(villager: Villager)
+signal terry_reported(reported_position: Vector2)
+
+var observed_terry: Terry
+var last_known_position: Vector2
+var has_last_known_position: bool = false
 
 var current_possession_progress : float
 
@@ -72,6 +77,9 @@ func _ready() -> void:
 	
 	
 func _physics_process(delta: float) -> void:
+	
+	update_last_known_position()
+	
 	var direction: Vector2 = Vector2.ZERO
 	current_speed = walk_speed
 
@@ -167,10 +175,13 @@ func get_flee_direction() -> Vector2:
 		current_state = CurrentState.AT_REFUGE
 		navigation_target_assigned = false
 		velocity = Vector2.ZERO
+
+		if has_last_known_position:
+			terry_reported.emit(last_known_position)
+
 		return Vector2.ZERO
 
 	return get_navigation_direction(destination)
-
 
 
 func update_animation():
@@ -264,12 +275,16 @@ func update_vision() -> void:
 
 func _on_target_spotted(target: PhysicsBody2D) -> void:
 	if target is Terry:
+		observed_terry = target as Terry
 		terry_in_sight = true
+		last_known_position = observed_terry.global_position
+		has_last_known_position = true
 		start_suspicion()
 
 
 func _on_target_lost(target: PhysicsBody2D) -> void:
 	if target is Terry:
+		observed_terry = null
 		terry_in_sight = false
 		end_suspicion()
 
@@ -355,3 +370,20 @@ func update_movement_timer() -> void:
 		return
 
 	movement_timer.paused = current_state == CurrentState.SUSPICIOUS
+
+
+func update_last_known_position() -> void:
+	if possession_state != PossessionState.UNPOSSESSED:
+		return
+
+	if current_state == CurrentState.STUNNED:
+		return
+
+	if not terry_in_sight or not is_instance_valid(observed_terry):
+		return
+
+	if not vision.can_see(observed_terry):
+		return
+
+	last_known_position = observed_terry.global_position
+	has_last_known_position = true

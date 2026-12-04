@@ -14,7 +14,8 @@ var is_vacant: bool = false
 
 @onready var anim: AnimatedSprite2D = %AnimatedSprite2D
 
-signal health_changed
+signal health_changed(current_health,max_health)
+signal health_depleted
 
 func _ready() -> void:
 	current_health = max_health
@@ -68,13 +69,11 @@ func enable_control() -> void:
 	controllable = true
 
 func take_damage(amt: int) -> void:
-	if amt < 0:
+	if current_health == 0 or amt <= 0:
 		return
-		
-	if amt >= current_health:
-		current_health = 0
-		print("You died")
-		return
-	
-	current_health -= amt
-	health_changed.emit(current_health)
+
+	current_health = clampi(current_health - amt, 0, max_health)
+	health_changed.emit(current_health,max_health)
+
+	if current_health == 0:
+		health_depleted.emit()

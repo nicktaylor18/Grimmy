@@ -15,6 +15,8 @@ func _ready() -> void:
 	pass
 
 func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("Debug_damage"):
+		terry.take_damage(1)
 	
 	if Input.is_action_just_pressed("Interact"):
 		try_interaction()

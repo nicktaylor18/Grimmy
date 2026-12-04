@@ -289,9 +289,9 @@ position = Vector2(0, -17)
 
 [node name="FearIndicator" type="Label" parent="." unique_id=255347166]
 offset_left = -19.0
-offset_top = -156.0
+offset_top = -147.0
 offset_right = 21.0
-offset_bottom = -111.0
+offset_bottom = -102.0
 theme_override_colors/font_color = Color(1, 1, 0, 1)
 theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 32
@@ -299,7 +299,7 @@ text = "!"
 horizontal_alignment = 1
 
 [node name="SuspicionComponent" parent="." unique_id=1782841409 instance=ExtResource("8_f0s5s")]
-position = Vector2(0, -107)
+position = Vector2(0, -102)
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1031563327]
 path_desired_distance = 8.0

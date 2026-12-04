@@ -6,6 +6,8 @@ extends CharacterBody2D
 @onready var stun_timer : Timer = %StunTimer
 @onready var possession_progress : ProgressBar = %PossessionProgress
 @onready var vision: VisionComponent = $VisionComponent
+@onready var fear_indicator: Label = $FearIndicator
+@onready var suspicion: SuspicionComponent = $SuspicionComponent
 
 @export var wait_time: float = 1.0
 @export var stun_time: float = 1.0
@@ -16,10 +18,28 @@ extends CharacterBody2D
 @export var patrol_route : Array[Marker2D]
 @export var arrival_dist : float = 10.0
 
-enum CurrentState {PATROLLING,WAITING,STUNNED}
-var current_state : CurrentState = CurrentState.WAITING
+@export_category("Fear Settings")
+@export var refuge_point: Marker2D
+@export var flee_speed: int = 230
 
-enum PossessionState {UNPOSSESSED,POSSESSING,POSSESSED}
+enum CurrentState {
+	PATROLLING,
+	WAITING,
+	STUNNED,
+	FLEEING,
+	AT_REFUGE,
+	SUSPICIOUS
+}
+
+var current_state : CurrentState = CurrentState.WAITING
+var previous_state: CurrentState = CurrentState.WAITING
+
+enum PossessionState {
+	UNPOSSESSED,
+	POSSESSING,
+	POSSESSED
+}
+
 var possession_state : PossessionState = PossessionState.UNPOSSESSED
 
 var in_possession_range : bool = false
@@ -33,53 +53,98 @@ var current_waypoint : Marker2D
 var current_waypoint_index : int = 0
 var current_speed : int
 
+var terry_in_sight: bool = false
+
 func _ready() -> void:
-	
+	possession_progress.visible = false
 	movement_timer.wait_time = wait_time
 	stun_timer.wait_time = stun_time
 	if patrol_route.is_empty():
-		print("No Patrol Route Found")
+		push_warning("No patrol route found")
 		return
 	
 	current_state = CurrentState.PATROLLING
 	current_waypoint = patrol_route.get(current_waypoint_index)
-	print(current_waypoint_index)
+	
 	
 func _physics_process(delta: float) -> void:
-	var destination : Vector2
-	var direction : Vector2
+	var direction: Vector2 = Vector2.ZERO
 	current_speed = walk_speed
-	
+
 	if possession_state == PossessionState.UNPOSSESSED:
-		if current_state == CurrentState.PATROLLING:
-			destination = current_waypoint.global_position
-			direction =  (destination - global_position).normalized()
-			var dist_to_destination : Vector2 = (destination - global_position)
-			
-			if abs(dist_to_destination.x) <= arrival_dist and abs(dist_to_destination.y) <=arrival_dist:
-				direction = Vector2(0,0)
-				current_state = CurrentState.WAITING
-				movement_timer.start()
-	
+		direction = get_autonomous_direction()
+
 	if possession_state == PossessionState.POSSESSED:
 		var is_running: bool = Input.is_action_pressed("Run")
-		current_speed = run_speed if is_running else walk_speed
-		direction = Input.get_vector("Left","Right","Up","Down")
-	
+
+		if is_running:
+			current_speed = run_speed
+
+		direction = Input.get_vector("Left", "Right", "Up", "Down")
+
 	var target_velocity: Vector2 = direction * current_speed
-		
+
 	if direction != Vector2.ZERO:
 		velocity = velocity.move_toward(target_velocity, acceleration * delta)
 	else:
 		velocity = velocity.move_toward(Vector2.ZERO, deceleration * delta)
-		
+
 	if not is_zero_approx(velocity.x):
 		anim.flip_h = (velocity.x > 0)
-	
-	update_vision()
+
 	update_animation()
 	move_and_slide()
-	
+	update_vision()
+	update_movement_timer()
+	update_suspicion(delta)
+	update_fear_indicator()
+
+
+func get_autonomous_direction() -> Vector2:
+	if current_state == CurrentState.PATROLLING:
+		return get_patrol_direction()
+
+	if current_state == CurrentState.FLEEING:
+		current_speed = flee_speed
+		return get_flee_direction()
+
+	return Vector2.ZERO
+
+
+func get_patrol_direction() -> Vector2:
+	if not is_instance_valid(current_waypoint):
+		return Vector2.ZERO
+
+	var destination: Vector2 = current_waypoint.global_position
+	var distance_to_destination: float = global_position.distance_to(destination)
+
+	if distance_to_destination <= arrival_dist:
+		current_state = CurrentState.WAITING
+		movement_timer.start()
+		return Vector2.ZERO
+
+	var direction: Vector2 = (destination - global_position).normalized()
+
+	return direction
+
+
+func get_flee_direction() -> Vector2:
+	if not is_instance_valid(refuge_point):
+		return Vector2.ZERO
+
+	var destination: Vector2 = refuge_point.global_position
+	var distance_to_destination: float = global_position.distance_to(destination)
+
+	if distance_to_destination <= arrival_dist:
+		current_state = CurrentState.AT_REFUGE
+		velocity = Vector2.ZERO
+		return Vector2.ZERO
+
+	var direction: Vector2 = (destination - global_position).normalized()
+
+	return direction
+
+
 func update_animation():
 	if possession_state == PossessionState.POSSESSED:
 			if velocity == Vector2(0,0):
@@ -119,7 +184,6 @@ func possessing() -> void:
 	possession_progress.value = 0
 	possession_progress.visible = true
 	velocity = Vector2.ZERO
-	movement_timer.paused = true
 	update_animation()
 
 func become_possessed() -> void:
@@ -132,7 +196,6 @@ func stop_possessing() -> void:
 	anim.modulate = Color(1.0, 1.0, 1.0, 1.0)
 	possession_progress.visible = false
 	possession_progress.value = 0
-	movement_timer.paused = false
 
 func end_possession() -> void:
 	possession_state = PossessionState.UNPOSSESSED
@@ -140,7 +203,6 @@ func end_possession() -> void:
 	current_state = CurrentState.STUNNED
 	velocity = Vector2.ZERO
 	stun_timer.start()
-	movement_timer.paused = false
 
 func end_stun() -> void:
 	if patrol_route.is_empty():
@@ -157,19 +219,111 @@ func update_possession_progress() -> void:
 	possession_progress.value = current_possession_progress
 
 func update_vision() -> void:
+	vision.suppressed = possession_state != PossessionState.UNPOSSESSED or current_state == CurrentState.STUNNED
 
-	vision.rotation = 0.0 if anim.flip_h else PI
+	if current_state == CurrentState.SUSPICIOUS:
+		return
 
-	vision.suppressed = (
-		possession_state != PossessionState.UNPOSSESSED
-		or current_state == CurrentState.STUNNED
-	)
+	var movement_velocity: Vector2 = get_real_velocity()
+
+	if movement_velocity.length() > 1.0:
+		vision.global_rotation = movement_velocity.angle()
+	elif anim.flip_h:
+		vision.global_rotation_degrees = 0.0
+	else:
+		vision.global_rotation_degrees = 180.0
+
 
 func _on_target_spotted(target: PhysicsBody2D) -> void:
-
-	print(name, " spotted ", target.name)
+	if target is Terry:
+		terry_in_sight = true
+		start_suspicion()
 
 
 func _on_target_lost(target: PhysicsBody2D) -> void:
+	if target is Terry:
+		terry_in_sight = false
+		end_suspicion()
 
-	print(name, " lost sight of ", target.name)
+
+func start_suspicion() -> void:
+	if possession_state != PossessionState.UNPOSSESSED:
+		return
+
+	if current_state != CurrentState.PATROLLING and current_state != CurrentState.WAITING:
+		return
+
+	previous_state = current_state
+	current_state = CurrentState.SUSPICIOUS
+
+
+func end_suspicion() -> void:
+	if current_state != CurrentState.SUSPICIOUS:
+		return
+
+	current_state = previous_state
+
+
+func start_fleeing() -> void:
+	if possession_state != PossessionState.UNPOSSESSED:
+		return
+
+	if current_state == CurrentState.STUNNED:
+		return
+
+	if current_state == CurrentState.FLEEING:
+		return
+
+	if current_state == CurrentState.AT_REFUGE:
+		return
+
+	if not is_instance_valid(refuge_point):
+		push_warning("No refuge point assigned to " + name)
+		return
+
+	movement_timer.stop()
+	current_state = CurrentState.FLEEING
+
+
+func update_suspicion(delta: float) -> void:
+	if possession_state != PossessionState.UNPOSSESSED:
+		suspicion.reset()
+		return
+
+	if current_state == CurrentState.STUNNED:
+		suspicion.reset()
+		return
+
+	if current_state == CurrentState.FLEEING:
+		suspicion.reset()
+		return
+
+	if current_state == CurrentState.AT_REFUGE:
+		suspicion.reset()
+		return
+
+	suspicion.update_meter(delta, terry_in_sight)
+
+
+func update_fear_indicator() -> void:
+	if possession_state != PossessionState.UNPOSSESSED:
+		fear_indicator.hide()
+		return
+
+	if current_state == CurrentState.FLEEING:
+		fear_indicator.show()
+		return
+
+	if current_state == CurrentState.AT_REFUGE:
+		fear_indicator.show()
+		return
+
+	fear_indicator.hide()
+
+
+func update_movement_timer() -> void:
+	if possession_state != PossessionState.UNPOSSESSED:
+		movement_timer.paused = true
+		return
+
+	movement_timer.paused = current_state == CurrentState.SUSPICIOUS

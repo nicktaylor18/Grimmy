@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dl47xqdlrko2k" path="res://Assets/Villager_possessed_walk-Sheet.png" id="4_noxb8"]
 [ext_resource type="PackedScene" uid="uid://bgwom0cx0fr8x" path="res://Scene/interaction_detector.tscn" id="6_noxb8"]
 [ext_resource type="PackedScene" uid="uid://c22fr5vg2t2ic" path="res://Scene/vision_component.tscn" id="7_uayym"]
+[ext_resource type="PackedScene" uid="uid://3e44aa01qvtv" path="res://Scene/suspicion_component.tscn" id="8_f0s5s"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lr84n"]
 atlas = ExtResource("1_06xtj")
@@ -263,7 +264,6 @@ one_shot = true
 
 [node name="PossessionProgress" type="ProgressBar" parent="." unique_id=336371259]
 unique_name_in_owner = true
-visible = false
 self_modulate = Color(0.6627451, 0.40392157, 1, 1)
 anchors_preset = 8
 anchor_left = 0.5
@@ -283,9 +283,24 @@ show_percentage = false
 
 [node name="VisionComponent" parent="." unique_id=1854687011 instance=ExtResource("7_uayym")]
 
+[node name="FearIndicator" type="Label" parent="." unique_id=255347166]
+offset_left = -19.0
+offset_top = -139.0
+offset_right = 21.0
+offset_bottom = -94.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 32
+text = "!"
+horizontal_alignment = 1
+
+[node name="SuspicionComponent" parent="." unique_id=1782841409 instance=ExtResource("8_f0s5s")]
+position = Vector2(0, -90)
+
 [connection signal="timeout" from="MovementTimer" to="." method="_on_movement_timer_timeout"]
 [connection signal="body_entered" from="PossessionArea" to="." method="_on_possession_area_body_entered"]
 [connection signal="body_exited" from="PossessionArea" to="." method="_on_possession_area_body_exited"]
 [connection signal="timeout" from="StunTimer" to="." method="_on_stun_timer_timeout"]
 [connection signal="target_lost" from="VisionComponent" to="." method="_on_target_lost"]
 [connection signal="target_spotted" from="VisionComponent" to="." method="_on_target_spotted"]
+[connection signal="suspicion_threshold_reached" from="SuspicionComponent" to="." method="start_fleeing"]

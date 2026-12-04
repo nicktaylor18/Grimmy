@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://3e44aa01qvtv"]
+
+[ext_resource type="Script" uid="uid://3wc2tbpnlkhv" path="res://Scripts/suspicion_component.gd" id="1_xaw70"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f8ib3"]
+bg_color = Color(0.85882354, 0.9137255, 0.03529412, 0.74509805)
+
+[node name="SuspicionComponent" type="Node2D" unique_id=1782841409]
+script = ExtResource("1_xaw70")
+
+[node name="SuspicionBar" type="ProgressBar" parent="." unique_id=1157315964]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -4.0
+offset_right = 30.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_f8ib3")
+value = 50.0
+show_percentage = false

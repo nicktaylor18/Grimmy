@@ -240,11 +240,12 @@ script = ExtResource("1_1fugk")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=915449461]
 unique_name_in_owner = true
-position = Vector2(1, -27)
+position = Vector2(1, -44)
 sprite_frames = SubResource("SpriteFrames_dsyr7")
 animation = &"possessed_walk"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=811776513]
+position = Vector2(0, -17)
 shape = SubResource("CapsuleShape2D_tj3jp")
 
 [node name="MovementTimer" type="Timer" parent="." unique_id=1234597058]
@@ -252,6 +253,7 @@ unique_name_in_owner = true
 one_shot = true
 
 [node name="PossessionArea" type="Area2D" parent="." unique_id=1456307983]
+position = Vector2(0, -17)
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PossessionArea" unique_id=783858776]
@@ -271,23 +273,25 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -35.0
-offset_top = -95.0
+offset_top = -112.0
 offset_right = 35.0
-offset_bottom = -85.0
+offset_bottom = -102.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 show_percentage = false
 
 [node name="InteractionDetector" parent="." unique_id=1611500353 instance=ExtResource("6_noxb8")]
+position = Vector2(0, -17)
 
 [node name="VisionComponent" parent="." unique_id=1854687011 instance=ExtResource("7_uayym")]
+position = Vector2(0, -17)
 
 [node name="FearIndicator" type="Label" parent="." unique_id=255347166]
 offset_left = -19.0
-offset_top = -139.0
+offset_top = -156.0
 offset_right = 21.0
-offset_bottom = -94.0
+offset_bottom = -111.0
 theme_override_colors/font_color = Color(1, 1, 0, 1)
 theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 32
@@ -295,13 +299,12 @@ text = "!"
 horizontal_alignment = 1
 
 [node name="SuspicionComponent" parent="." unique_id=1782841409 instance=ExtResource("8_f0s5s")]
-position = Vector2(0, -90)
+position = Vector2(0, -107)
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1031563327]
 path_desired_distance = 8.0
 target_desired_distance = 5.0
 path_max_distance = 40.0
-debug_enabled = true
 
 [connection signal="timeout" from="MovementTimer" to="." method="_on_movement_timer_timeout"]
 [connection signal="body_entered" from="PossessionArea" to="." method="_on_possession_area_body_entered"]

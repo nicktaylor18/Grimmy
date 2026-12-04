@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b8tmk1fu2us2d"]
+
+[ext_resource type="Script" uid="uid://dqjycvmksy5nn" path="res://Scripts/player_camera.gd" id="1_jym7m"]
+
+[node name="PlayerCamera" type="Camera2D" unique_id=1090028002]
+process_callback = 0
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+script = ExtResource("1_jym7m")

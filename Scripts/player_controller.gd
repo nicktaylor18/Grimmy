@@ -1,3 +1,4 @@
+class_name PlayerController
 extends Node
 
 @export var current_character : CharacterBody2D

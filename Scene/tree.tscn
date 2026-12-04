@@ -5,8 +5,9 @@
 [node name="Tree" type="StaticBody2D" unique_id=336180088]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1134673996]
-position = Vector2(0, -78)
+position = Vector2(0, -153)
 texture = ExtResource("1_brfkd")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1896542839]
+position = Vector2(0, -75)
 polygon = PackedVector2Array(-43, 78, -19, 47, -16, 19, 20, 17, 35, 49, 54, 79)

@@ -29,10 +29,10 @@ script = ExtResource("1_v3eyd")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2099721189]
 unique_name_in_owner = true
-position = Vector2(-1, 11)
+position = Vector2(0, -23)
 sprite_frames = SubResource("SpriteFrames_dsyr7")
 animation = &"off"
 
 [node name="InteractionComponent" parent="." unique_id=1141739647 instance=ExtResource("4_pa8sh")]
-position = Vector2(-1, 26)
+position = Vector2(0, -8)
 eligible_actors = 2

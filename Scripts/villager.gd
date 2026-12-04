@@ -8,6 +8,7 @@ extends CharacterBody2D
 @onready var vision: VisionComponent = $VisionComponent
 @onready var fear_indicator: Label = $FearIndicator
 @onready var suspicion: SuspicionComponent = $SuspicionComponent
+@onready var navigation_agent: NavigationAgent2D = $NavigationAgent2D
 
 @export var wait_time: float = 1.0
 @export var stun_time: float = 1.0
@@ -53,6 +54,9 @@ var current_waypoint : Marker2D
 var current_waypoint_index : int = 0
 var current_speed : int
 
+var navigation_destination: Vector2 = Vector2.ZERO
+var navigation_target_assigned: bool = false
+
 var terry_in_sight: bool = false
 
 func _ready() -> void:
@@ -73,6 +77,8 @@ func _physics_process(delta: float) -> void:
 
 	if possession_state == PossessionState.UNPOSSESSED:
 		direction = get_autonomous_direction()
+	else:
+		navigation_target_assigned = false
 
 	if possession_state == PossessionState.POSSESSED:
 		var is_running: bool = Input.is_action_pressed("Run")
@@ -100,6 +106,26 @@ func _physics_process(delta: float) -> void:
 	update_fear_indicator()
 
 
+func get_navigation_direction(destination: Vector2) -> Vector2:
+	var navigation_map: RID = navigation_agent.get_navigation_map()
+
+	if NavigationServer2D.map_get_iteration_id(navigation_map) == 0:
+		return Vector2.ZERO
+
+	if not navigation_target_assigned or navigation_destination != destination:
+		navigation_destination = destination
+		navigation_agent.target_position = destination
+		navigation_target_assigned = true
+
+	if navigation_agent.is_navigation_finished():
+		return Vector2.ZERO
+
+	var next_position: Vector2 = navigation_agent.get_next_path_position()
+	var direction: Vector2 = (next_position - global_position).normalized()
+
+	return direction
+
+
 func get_autonomous_direction() -> Vector2:
 	if current_state == CurrentState.PATROLLING:
 		return get_patrol_direction()
@@ -107,6 +133,8 @@ func get_autonomous_direction() -> Vector2:
 	if current_state == CurrentState.FLEEING:
 		current_speed = flee_speed
 		return get_flee_direction()
+
+	navigation_target_assigned = false
 
 	return Vector2.ZERO
 
@@ -120,12 +148,12 @@ func get_patrol_direction() -> Vector2:
 
 	if distance_to_destination <= arrival_dist:
 		current_state = CurrentState.WAITING
+		navigation_target_assigned = false
+		velocity = Vector2.ZERO
 		movement_timer.start()
 		return Vector2.ZERO
 
-	var direction: Vector2 = (destination - global_position).normalized()
-
-	return direction
+	return get_navigation_direction(destination)
 
 
 func get_flee_direction() -> Vector2:
@@ -137,12 +165,12 @@ func get_flee_direction() -> Vector2:
 
 	if distance_to_destination <= arrival_dist:
 		current_state = CurrentState.AT_REFUGE
+		navigation_target_assigned = false
 		velocity = Vector2.ZERO
 		return Vector2.ZERO
 
-	var direction: Vector2 = (destination - global_position).normalized()
+	return get_navigation_direction(destination)
 
-	return direction
 
 
 func update_animation():

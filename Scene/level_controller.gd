@@ -106,3 +106,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("Restart"):
 		get_viewport().set_input_as_handled()
 		restart_level()
+
+
+func _on_terry_health_changed() -> void:
+	pass # Replace with function body.

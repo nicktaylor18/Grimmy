@@ -1,16 +1,25 @@
 class_name Terry
 extends CharacterBody2D
 
+@export var max_health: int = 3
 @export var walk_speed: int = 130
 @export var run_speed: int = 260
 @export var acceleration: float = 800.0
 @export var deceleration: float = 1200.0
+
+var current_health: int
 var current_speed: int
 var controllable: bool = true
 var is_vacant: bool = false
 
 @onready var anim: AnimatedSprite2D = %AnimatedSprite2D
-	
+
+signal health_changed
+
+func _ready() -> void:
+	current_health = max_health
+
+
 func _physics_process(delta: float) -> void:
 	if not controllable:
 		velocity = Vector2.ZERO
@@ -57,3 +66,15 @@ func enable_control() -> void:
 	is_vacant = false
 	anim.play("idle")
 	controllable = true
+
+func take_damage(amt: int) -> void:
+	if amt < 0:
+		return
+		
+	if amt >= current_health:
+		current_health = 0
+		print("You died")
+		return
+	
+	current_health -= amt
+	health_changed.emit(current_health)

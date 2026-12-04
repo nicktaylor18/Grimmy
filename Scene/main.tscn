@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://c76b5tj6wxhw8" path="res://Scene/house.tscn" id="3_r34rm"]
 [ext_resource type="Texture2D" uid="uid://bv1qh44bgetw4" path="res://Assets/Cliffs 32x32.png" id="5_j63at"]
 [ext_resource type="PackedScene" uid="uid://bnlcicy6fp5bv" path="res://Scene/barrel.tscn" id="6_1xcnr"]
-[ext_resource type="PackedScene" uid="uid://dqpfjtbfq0w0j" path="res://Scene/villager.tscn" id="7_ow1sv"]
+[ext_resource type="PackedScene" uid="uid://dqpfjtbfq0w0j" path="res://Scene/Villager.tscn" id="7_ow1sv"]
 [ext_resource type="PackedScene" uid="uid://bb53npnxyk42l" path="res://Scene/tree.tscn" id="8_c2iwn"]
 [ext_resource type="PackedScene" uid="uid://m7mspqq0ifjb" path="res://Scene/bush.tscn" id="9_3pt4j"]
 [ext_resource type="PackedScene" uid="uid://col1nm8vnoy22" path="res://Scene/gate.tscn" id="11_7y4ci"]
@@ -1490,6 +1490,7 @@ drag_horizontal_enabled = true
 drag_vertical_enabled = true
 player_controller = NodePath("../PlayerController")
 
+[connection signal="health_changed" from="World/Characters/Terry" to="LevelController" method="_on_terry_health_changed"]
 [connection signal="possessable" from="World/Characters/Villager" to="PlayerController" method="_on_villager_possessable"]
 [connection signal="unpossessable" from="World/Characters/Villager" to="PlayerController" method="_on_villager_unpossessable"]
 [connection signal="activated" from="World/Interactables/Lever" to="World/Interactables/Gate" method="_on_lever_activated"]

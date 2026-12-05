@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://da2js8uhtgkkj"]
+
+[ext_resource type="Script" uid="uid://ciu0jugjmwgt4" path="res://spiritual_projectile.gd" id="1_esc2o"]
+[ext_resource type="Texture2D" uid="uid://bwmo7rwfsjeei" path="res://Assets/Cross_projectile.png" id="2_ui5sj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dsyr7"]
+radius = 16.0
+
+[node name="SpiritualProjectile" type="CharacterBody2D" unique_id=509997776]
+collision_layer = 0
+collision_mask = 3
+script = ExtResource("1_esc2o")
+speed = 350.0
+
+[node name="AnimatedSprite2D" type="Sprite2D" parent="." unique_id=957933880]
+scale = Vector2(2, 2)
+texture = ExtResource("2_ui5sj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=776562882]
+shape = SubResource("CircleShape2D_dsyr7")

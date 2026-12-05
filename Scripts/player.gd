@@ -14,11 +14,12 @@ var is_vacant: bool = false
 
 @onready var anim: AnimatedSprite2D = %AnimatedSprite2D
 
-signal health_changed(current_health,max_health)
+signal health_changed(current_health: int, max_health: int)
 signal health_depleted
 
 func _ready() -> void:
 	current_health = max_health
+	health_changed.emit(current_health,max_health)
 
 
 func _physics_process(delta: float) -> void:

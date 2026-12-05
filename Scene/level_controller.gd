@@ -125,8 +125,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		restart_level()
 
 
-func _on_terry_health_changed(current_health,max_health) -> void:
-	health_label.text = "Health: %d/%d" % [current_health,max_health]
+func _on_terry_health_changed(current_health: int, max_health: int) -> void:
+	health_label.text = "Health: %d/%d" % [current_health, max_health]
 
 
 func _on_terry_health_depleted() -> void:

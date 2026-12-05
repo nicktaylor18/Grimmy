@@ -1512,5 +1512,7 @@ player_controller = NodePath("../PlayerController")
 [connection signal="possessable" from="World/Characters/Villager" to="PlayerController" method="_on_villager_possessable"]
 [connection signal="terry_reported" from="World/Characters/Villager" to="World/Characters/Priest" method="receive_report"]
 [connection signal="unpossessable" from="World/Characters/Villager" to="PlayerController" method="_on_villager_unpossessable"]
+[connection signal="possessable" from="World/Characters/Villager2" to="PlayerController" method="_on_villager_possessable"]
 [connection signal="terry_reported" from="World/Characters/Villager2" to="World/Characters/Priest" method="receive_report"]
+[connection signal="unpossessable" from="World/Characters/Villager2" to="PlayerController" method="_on_villager_unpossessable"]
 [connection signal="activated" from="World/Interactables/Lever" to="World/Interactables/Gate" method="_on_lever_activated"]

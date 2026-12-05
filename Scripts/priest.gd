@@ -29,6 +29,7 @@ extends CharacterBody2D
 @export var stun_time: float = 1.0
 
 @export_category("Attack Settings")
+@export var projectile_scene: PackedScene
 @export var attack_range: float = 100.0
 @export var attack_damage: int = 1
 @export var attack_windup: float = 0.8
@@ -65,6 +66,7 @@ var repath_remaining: float = 0.0
 var terry_in_sight: bool = false
 var observed_terry: Terry
 var last_known_position: Vector2
+var attack_direction: Vector2 = Vector2.ZERO
 
 
 func _ready() -> void:
@@ -82,6 +84,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	
 	repath_remaining = maxf(0.0, repath_remaining - delta)
 
 	update_last_known_position()
@@ -250,7 +253,12 @@ func update_vision(delta: float) -> void:
 	if current_state == CurrentState.SUSPICIOUS:
 		return
 
-	if current_state == CurrentState.PURSUING or current_state == CurrentState.ATTACKING:
+	if current_state == CurrentState.ATTACKING:
+		vision.global_rotation = attack_direction.angle()
+		update_facing_from_vision()
+		return
+
+	if current_state == CurrentState.PURSUING:
 		if has_visible_terry():
 			face_position(last_known_position)
 			return
@@ -313,14 +321,14 @@ func _on_target_lost(target: PhysicsBody2D) -> void:
 	terry_in_sight = false
 	observed_terry = null
 
-	if current_state == CurrentState.PURSUING or current_state == CurrentState.ATTACKING:
+	if current_state == CurrentState.ATTACKING:
+		return
+
+	if current_state == CurrentState.PURSUING:
 		start_investigation(last_known_position)
 		return
 
 	end_suspicion()
-
-
-# SUSPICION
 
 func start_suspicion() -> void:
 	if current_state != CurrentState.IDLE and current_state != CurrentState.PATROLLING and current_state != CurrentState.WAITING:
@@ -392,33 +400,28 @@ func can_attack_target() -> bool:
 
 
 func start_attack() -> void:
+	if not has_visible_terry():
+		return
+
+	attack_direction = (observed_terry.global_position - vision.global_position).normalized()
+
 	current_state = CurrentState.ATTACKING
 	velocity = Vector2.ZERO
 	navigation_target_assigned = false
 
 	attack_timer.start()
 
-
 func _on_attack_timer_timeout() -> void:
 	if current_state != CurrentState.ATTACKING:
 		return
 
+	fire_projectile()
 	attack_cooldown_timer.start()
-
-	if not has_visible_terry():
-		start_investigation(last_known_position)
-		return
 
 	current_state = CurrentState.PURSUING
 
-	if can_attack_target():
-		observed_terry.take_damage(attack_damage)
-		print("Spiritual attack successful")
-	else:
-		print("Spiritual attack missed")
-
-
-# INVESTIGATION AND RETURN
+	if not has_visible_terry():
+		start_investigation(last_known_position)
 
 func start_investigation(destination: Vector2) -> void:
 	if current_state == CurrentState.STUNNED:
@@ -526,7 +529,7 @@ func _on_stun_timer_timeout() -> void:
 func update_fear_indicator() -> void:
 	match current_state:
 		CurrentState.ATTACKING:
-			fear_indicator.text = "CAST!"
+			fear_indicator.text = "BE GONE!"
 			fear_indicator.show()
 
 		CurrentState.PURSUING, CurrentState.INVESTIGATING:
@@ -535,3 +538,20 @@ func update_fear_indicator() -> void:
 
 		_:
 			fear_indicator.hide()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("Debug_stun"):
+		start_stun()
+
+func fire_projectile() -> void:
+	if projectile_scene == null:
+		push_warning("No projectile scene assigned")
+		return
+
+	var projectile: SpiritualProjectile = projectile_scene.instantiate() as SpiritualProjectile
+
+	get_tree().current_scene.add_child(projectile)
+
+	projectile.global_position = vision.global_position
+	projectile.launch(attack_direction, attack_damage)

@@ -21,7 +21,7 @@ layout_mode = 2
 [node name="HealthLabel" type="Label" parent="HUD/MarginContainer/VBoxContainer" unique_id=2088211050]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Health: 3/3"
+text = "Health:"
 
 [node name="ObjectiveLabel" type="Label" parent="HUD/MarginContainer/VBoxContainer" unique_id=1489846959]
 unique_name_in_owner = true

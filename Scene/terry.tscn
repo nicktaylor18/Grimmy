@@ -7,6 +7,10 @@
 [ext_resource type="Texture2D" uid="uid://dg0x54j8h5mcv" path="res://Assets/Grimmy_vacant.png" id="4_tx5o6"]
 [ext_resource type="PackedScene" uid="uid://bgwom0cx0fr8x" path="res://Scene/interaction_detector.tscn" id="6_bx4se"]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1xcnr"]
+radius = 17.0
+height = 62.0
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_tti54"]
 atlas = ExtResource("2_wwj2w")
 region = Rect2(0, 0, 128, 128)
@@ -175,7 +179,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"run_right",
-"speed": 20.0
+"speed": 24.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -212,24 +216,15 @@ animations = [{
 }],
 "loop": 1,
 "name": &"walk_right",
-"speed": 13.0
+"speed": 16.0
 }]
-
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1xcnr"]
-radius = 17.0
-height = 62.0
 
 [node name="Terry" type="CharacterBody2D" unique_id=1119564623 groups=["player"]]
 collision_layer = 2
 collision_mask = 17
 script = ExtResource("1_wwj2w")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1918820436]
-unique_name_in_owner = true
-position = Vector2(1, -35)
-sprite_frames = SubResource("SpriteFrames_dsyr7")
-animation = &"vacant"
-frame_progress = 0.08285985
+walk_squash = 0.02
+run_squash = 0.04
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=544244351]
 position = Vector2(0, -15)
@@ -238,3 +233,12 @@ shape = SubResource("CapsuleShape2D_1xcnr")
 
 [node name="InteractionDetector" parent="." unique_id=1611500353 instance=ExtResource("6_bx4se")]
 position = Vector2(1, -24)
+
+[node name="SpritePivot" type="Node2D" parent="." unique_id=1858843276]
+unique_name_in_owner = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="SpritePivot" unique_id=1918820436]
+unique_name_in_owner = true
+position = Vector2(1, -35)
+sprite_frames = SubResource("SpriteFrames_dsyr7")
+animation = &"run_right"

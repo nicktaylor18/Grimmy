@@ -1478,7 +1478,7 @@ y_sort_enabled = true
 position = Vector2(355, 481)
 
 [node name="Lever" parent="World/Interactables" unique_id=1952682890 instance=ExtResource("12_mxd2g")]
-position = Vector2(454, 574)
+position = Vector2(1008, 411)
 
 [node name="Soul" parent="World/Interactables" unique_id=1544859928 instance=ExtResource("13_0sxm5")]
 position = Vector2(192, 544)

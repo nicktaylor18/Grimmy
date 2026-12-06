@@ -551,7 +551,7 @@ func fire_projectile() -> void:
 
 	var projectile: SpiritualProjectile = projectile_scene.instantiate() as SpiritualProjectile
 
-	get_tree().current_scene.add_child(projectile)
+	get_tree().current_scene.find_child("World").add_child(projectile)
 
 	projectile.global_position = vision.global_position
 	projectile.launch(attack_direction, attack_damage)

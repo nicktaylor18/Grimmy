@@ -7,12 +7,18 @@ extends CharacterBody2D
 @export var acceleration: float = 800.0
 @export var deceleration: float = 1200.0
 
+@export_category("Animation Settings")
+@export var walk_squash: float = 0.04
+@export var run_squash: float = 0.08
+@export var bounces_per_cycle: float = 2.0
+
 var current_health: int
 var current_speed: int
 var controllable: bool = true
 var is_vacant: bool = false
 
 @onready var anim: AnimatedSprite2D = %AnimatedSprite2D
+@onready var sprite_pivot: Node2D = %SpritePivot
 
 signal health_changed(current_health: int, max_health: int)
 signal health_depleted
@@ -42,6 +48,7 @@ func _physics_process(delta: float) -> void:
 		anim.flip_h = (velocity.x < 0)
 	
 	update_animation()
+	update_squash_stretch()
 	move_and_slide()
 
 func update_animation():
@@ -59,6 +66,7 @@ func update_animation():
 				anim.play("walk_right")
 
 func disable_control() -> void:
+	sprite_pivot.scale = Vector2.ONE
 	is_vacant = true
 	controllable = false
 	velocity = Vector2.ZERO
@@ -78,3 +86,22 @@ func take_damage(amt: int) -> void:
 
 	if current_health == 0:
 		health_depleted.emit()
+
+func update_squash_stretch() -> void:
+	var strength: float
+	
+	match anim.animation:
+		"walk_right":
+			strength = walk_squash
+		"run_right":
+			strength = run_squash
+		_:
+			sprite_pivot.scale = Vector2.ONE
+			
+	var frame_count: int = anim.sprite_frames.get_frame_count(anim.animation)
+	var progress: float = (anim.frame + anim.frame_progress) / frame_count
+	var wave: float = sin(progress * TAU * bounces_per_cycle)
+	var deformation: float = wave * strength
+	
+	sprite_pivot.scale = Vector2(1.0 + deformation, 1.0 - deformation)
+	

@@ -178,7 +178,8 @@ func get_flee_direction() -> Vector2:
 
 		if has_last_known_position:
 			terry_reported.emit(last_known_position)
-
+		
+		stun_timer.start()
 		return Vector2.ZERO
 
 	return get_navigation_direction(destination)

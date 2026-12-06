@@ -115,7 +115,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"walk",
-"speed": 8.0
+"speed": 12.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tj3jp"]
@@ -133,8 +133,8 @@ attack_range = 150.0
 unique_name_in_owner = true
 position = Vector2(1, -44)
 sprite_frames = SubResource("SpriteFrames_dsyr7")
-animation = &"idle"
-frame_progress = 0.8947008
+animation = &"walk"
+frame_progress = 0.28300202
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=811776513]
 position = Vector2(0, -17)
@@ -150,8 +150,9 @@ one_shot = true
 
 [node name="VisionComponent" parent="." unique_id=1854687011 instance=ExtResource("7_ytfgy")]
 position = Vector2(0, -17)
-vision_distance = 300.0
+vision_distance = 400.0
 field_of_view = 110.0
+show_debug_vision = false
 
 [node name="FearIndicator" type="Label" parent="." unique_id=255347166]
 anchors_preset = 8
